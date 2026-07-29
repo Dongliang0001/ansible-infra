@@ -1,0 +1,19 @@
+---
+# common role 默认变量
+common_install_packages:
+  - vim
+  - curl
+  - wget
+  - net-tools
+  - lsof
+  - htop
+  - iotop
+  - tree
+  - unzip
+  - bash-completion
+
+common_set_hostname: true
+common_configure_hosts: true
+common_configure_dns: true
+common_configure_sysctl: true
+common_selinux_state: disabled

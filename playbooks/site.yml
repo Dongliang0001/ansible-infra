@@ -1,0 +1,26 @@
+---
+# site.yml — 主入口，按顺序执行所有角色
+- name: Apply common configuration
+  hosts: all
+  become: true
+  roles:
+    - common
+    - ntp
+
+- name: Harden SSH
+  hosts: all
+  become: true
+  roles:
+    - ssh_hardened
+
+- name: Configure users
+  hosts: all
+  become: true
+  roles:
+    - users
+
+- name: Configure firewall
+  hosts: all
+  become: true
+  roles:
+    - firewall

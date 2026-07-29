@@ -1,0 +1,8 @@
+---
+admin_users: []
+# 示例:
+# admin_users:
+#   - name: deploy
+#     groups: wheel
+#     ssh_key: "ssh-ed25519 AAAA..."
+#     sudo_nopasswd: true

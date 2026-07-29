@@ -1,0 +1,8 @@
+---
+# security.yml — 安全加固
+- name: Apply security hardening
+  hosts: all
+  become: true
+  roles:
+    - ssh_hardened
+    - firewall

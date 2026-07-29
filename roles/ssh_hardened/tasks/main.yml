@@ -1,0 +1,30 @@
+---
+# SSH 加固配置
+- name: Configure sshd
+  template:
+    src: sshd_config.j2
+    dest: /etc/ssh/sshd_config
+    owner: root
+    group: root
+    mode: '0600'
+    backup: yes
+  notify: restart sshd
+
+- name: Install fail2ban (RedHat)
+  yum:
+    name: fail2ban
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Install fail2ban (Debian)
+  apt:
+    name: fail2ban
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+
+- name: Enable fail2ban
+  service:
+    name: fail2ban
+    state: started
+    enabled: yes

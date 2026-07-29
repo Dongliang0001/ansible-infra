@@ -1,0 +1,33 @@
+---
+# NTP 时间同步配置
+- name: Install chrony (RedHat)
+  yum:
+    name: chrony
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Install chrony (Debian)
+  apt:
+    name: chrony
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+
+- name: Configure chrony
+  template:
+    src: chrony.conf.j2
+    dest: /etc/chrony.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: restart chronyd
+
+- name: Enable and start chronyd
+  service:
+    name: "{{ ntp_service_name }}"
+    state: started
+    enabled: yes
+
+- name: Force time sync
+  command: chronyc makestep
+  ignore_errors: true

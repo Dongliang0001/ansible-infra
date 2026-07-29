@@ -1,0 +1,81 @@
+---
+# 防火墙配置
+# CentOS/RHEL 使用 firewalld
+- name: Install firewalld (RedHat)
+  yum:
+    name: firewalld
+    state: present
+  when:
+    - ansible_os_family == "RedHat"
+    - firewall_enabled | bool
+
+- name: Enable firewalld (RedHat)
+  service:
+    name: firewalld
+    state: started
+    enabled: yes
+  when:
+    - ansible_os_family == "RedHat"
+    - firewall_enabled | bool
+
+- name: Open TCP ports (RedHat)
+  firewalld:
+    port: "{{ item }}/tcp"
+    permanent: yes
+    immediate: yes
+    state: enabled
+  loop: "{{ firewall_allowed_tcp_ports }}"
+  when:
+    - ansible_os_family == "RedHat"
+    - firewall_enabled | bool
+
+- name: Open UDP ports (RedHat)
+  firewalld:
+    port: "{{ item }}/udp"
+    permanent: yes
+    immediate: yes
+    state: enabled
+  loop: "{{ firewall_allowed_udp_ports }}"
+  when:
+    - ansible_os_family == "RedHat"
+    - firewall_enabled | bool
+    - firewall_allowed_udp_ports | length > 0
+
+# Ubuntu 使用 ufw
+- name: Install ufw (Debian)
+  apt:
+    name: ufw
+    state: present
+    update_cache: yes
+  when:
+    - ansible_os_family == "Debian"
+    - firewall_enabled | bool
+
+- name: Enable ufw (Debian)
+  ufw:
+    state: enabled
+    policy: deny
+  when:
+    - ansible_os_family == "Debian"
+    - firewall_enabled | bool
+
+- name: Open TCP ports (Debian)
+  ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: tcp
+  loop: "{{ firewall_allowed_tcp_ports }}"
+  when:
+    - ansible_os_family == "Debian"
+    - firewall_enabled | bool
+
+- name: Open UDP ports (Debian)
+  ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: udp
+  loop: "{{ firewall_allowed_udp_ports }}"
+  when:
+    - ansible_os_family == "Debian"
+    - firewall_enabled | bool
+    - firewall_allowed_udp_ports | length > 0

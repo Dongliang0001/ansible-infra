@@ -1,0 +1,18 @@
+# Vault 密码文件
+vault/password_file
+
+# 临时文件
+*.retry
+*.pyc
+__pycache__/
+
+# 编辑器
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# 系统文件
+.DS_Store
+Thumbs.db

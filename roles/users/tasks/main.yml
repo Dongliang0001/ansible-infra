@@ -1,0 +1,38 @@
+---
+# 用户管理
+- name: Create admin groups
+  group:
+    name: "{{ item.groups }}"
+    state: present
+  loop: "{{ admin_users }}"
+  when: item.groups is defined
+  loop_control:
+    label: "{{ item.name }} -> {{ item.groups }}"
+
+- name: Create admin users
+  user:
+    name: "{{ item.name }}"
+    groups: "{{ item.groups | default('') }}"
+    append: yes
+    shell: /bin/bash
+    create_home: yes
+    state: present
+  loop: "{{ admin_users }}"
+
+- name: Deploy SSH keys
+  authorized_key:
+    user: "{{ item.name }}"
+    key: "{{ item.ssh_key }}"
+    state: present
+  loop: "{{ admin_users }}"
+  when: item.ssh_key is defined
+
+- name: Configure sudo without password
+  lineinfile:
+    path: /etc/sudoers.d/{{ item.name }}
+    line: "{{ item.name }} ALL=(ALL) NOPASSWD: ALL"
+    create: yes
+    mode: '0440'
+    validate: 'visudo -cf %s'
+  loop: "{{ admin_users }}"
+  when: item.sudo_nopasswd | default(false) | bool

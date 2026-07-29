@@ -1,0 +1,7 @@
+---
+# users.yml — 仅用户管理
+- name: Configure users
+  hosts: all
+  become: true
+  roles:
+    - users

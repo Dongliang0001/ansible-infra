@@ -1,0 +1,22 @@
+# 基础配置
+ntp_server: ntp.aliyun.com
+dns_servers:
+  - 223.5.5.5
+  - 8.8.8.8
+
+# SSH 配置
+ssh_port: 22
+ssh_permit_root_login: "no"
+ssh_password_authentication: "no"
+
+# 防火墙
+firewall_allowed_tcp_ports:
+  - 22
+  - 80
+  - 443
+
+# 用户
+admin_users:
+  - name: deploy
+    groups: wheel
+    ssh_key: "ssh-ed25519 AAAA..."

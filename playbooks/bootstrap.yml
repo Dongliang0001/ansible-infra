@@ -1,0 +1,10 @@
+---
+# bootstrap.yml — 新服务器初始化
+- name: Bootstrap new servers
+  hosts: all
+  become: true
+  gather_facts: true
+  roles:
+    - common
+    - ntp
+    - users

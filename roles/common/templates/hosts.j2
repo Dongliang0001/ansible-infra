@@ -1,0 +1,6 @@
+127.0.0.1   localhost localhost.localdomain
+::1         localhost localhost.localdomain
+
+{% for host in groups['all'] %}
+{{ hostvars[host]['ansible_host'] }} {{ host }}
+{% endfor %}
